@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow public read access to articles for contextual learning
+    match /articles/{document=**} {
+      allow read: if true;
+      // Write access should be restricted to admin in production
+      allow write: if false; 
+    }
+
+    // Allow users to update their own reading progress
+    match /reading_progress/{document=**} {
+      // In a real app, verify request.auth.uid. 
+      // For demo, allowing read/write
+      allow read, write: if true; 
+    }
+  }
+}
